@@ -195,7 +195,7 @@ tbody tr:hover{background:var(--gold-light)}
 </table>
 </div>
 <div class="pager" id="pager"></div>
-<p class="note">本表為《萬象傳奇錄》第二季「信長之野望」卡牌資料總表，資料與第二季卡池同步（更新至 2026-11-29）。11 條人物簡介待外部來源補證，狀態標「待補」；2 張歷史懸空分身沿用本尊照片；135 張「眾頭領」為占位卡，無所屬國、信仰與登場年。點詳情可查看大頭照片。</p>
+<p class="note">本表為《萬象傳奇錄》第二季「信長之野望」卡牌資料總表，資料與第二季卡池同步（更新至 2026-11-29）。人物簡介已全數補齊（8 位依維基資料、3 位僅載基本資料標「待考」）；2 張歷史懸空分身沿用本尊照片；135 張「眾頭領」為占位卡，無所屬國、信仰與登場年；其中 2 張源表缺四維數值，詳情頁已標註。點詳情可查看大頭照片。</p>
 </section>
 </div>
 
@@ -295,7 +295,7 @@ function openDetail(cid){
       '<div class="m-cell"><b>'+esc(c[16]||'—')+'</b><span>所屬國</span></div>'+
     '</div>'+
     '<div class="m-sec"><h4>人物簡介</h4>'+intro+'</div>'+
-    '<div class="m-sec"><h4>基本資料</h4><p>出身：'+esc(c[6]||'—')+'　信仰：'+esc(c[17]||'—')+'　性別：'+esc(c[22]||'—')+'　登場年：'+esc(c[21]||'—')+'　主義：'+esc(c[19]||'—')+'　野心：'+esc(c[20]||'—')+'</p></div>'+
+    (c[9]?'':'<div class="m-sec"><p style="color:#b45309;font-size:13px">※ 本卡源表缺四維數值，僅供資料展示。</p></div>')+'<div class="m-sec"><h4>基本資料</h4><p>出身：'+esc(c[6]||'—')+'　信仰：'+esc(c[17]||'—')+'　性別：'+esc(c[22]||'—')+'　登場年：'+esc(c[21]||'—')+'　主義：'+esc(c[19]||'—')+'　野心：'+esc(c[20]||'—')+'</p></div>'+
     '<div class="m-sec"><h4>特性</h4><div class="m-tags">'+traits+'</div></div>';
   $('#mask').classList.add('open');
 }
