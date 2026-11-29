@@ -776,12 +776,15 @@ let sortKey=null,sortDir=1,page=1,PAGE=50,dimPick={};
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function fill(sel,arr){const e=$(sel);arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;e.appendChild(o)})}
 const uniq=idx=>[...new Set(S1.map(r=>r[idx]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
-fill('#f-kind',KIND);fill('#f-rare',RARE);fill('#f-el',EL);fill('#f-fac',uniq(4));
+// Sean 2026-11-29：補齊人物卡勢力後，勢力空白 433 張全為裝備卡，顯示「裝備」（原本「—」）
+const FACS=[...uniq(4),'裝備'];
+const facVal=r=>r[4]||'裝備';
+fill('#f-kind',KIND);fill('#f-rare',RARE);fill('#f-el',EL);fill('#f-fac',FACS);
 function distBlock(){
-  const groups=[['稀有度','rare',RARE,2],['五行','el',EL,5],['類別','kind',KIND,3],['勢力','fac',uniq(4),4]];
+  const groups=[['稀有度','rare',RARE,2],['五行','el',EL,5],['類別','kind',KIND,3],['勢力','fac',FACS,4]];
   const html=groups.map(function(g){
     const lab=g[0],dim=g[1],keys=g[2],idx=g[3],counts={};
-    S1.forEach(r=>{const v=r[idx]||'—';counts[v]=(counts[v]||0)+1});
+    S1.forEach(r=>{const v=dim==='fac'?facVal(r):(r[idx]||'—');counts[v]=(counts[v]||0)+1});
     const cell=k=>'<button type="button" class="dv'+(dimPick[dim]===k?' on':'')+'" data-dim="'+dim+'" data-val="'+esc(k)+'"><b>'+counts[k]+'</b>'+esc(k)+'</button>';
     const main=keys.filter(k=>counts[k]).map(cell).join('');
     const rest=Object.keys(counts).filter(k=>keys.indexOf(k)<0).sort((a,b)=>counts[b]-counts[a]).map(cell).join('');
@@ -798,7 +801,7 @@ function pickDim(b){
 }
 function filtered(){
   const k=$('#f-kind').value,r=$('#f-rare').value,e=$('#f-el').value,f=$('#f-fac').value,q=$('#f-q').value.trim();
-  let rows=S1.filter(x=>(!k||x[3]===k)&&(!r||x[2]===r)&&(!e||x[5]===e)&&(!f||x[4]===f)&&(!q||x[1].includes(q)));
+  let rows=S1.filter(x=>(!k||x[3]===k)&&(!r||x[2]===r)&&(!e||x[5]===e)&&(!f||(f==='裝備'?!x[4]:x[4]===f))&&(!q||x[1].includes(q)));
   if(sortKey){
     const idx={i:0,name:1,kind:3,rare:2,el:5,fac:4,atk:7,def:8}[sortKey];
     rows=rows.slice().sort((a,b)=>{let x=a[idx],y=b[idx];
@@ -819,7 +822,7 @@ function render(){
   const slice=rows.slice((page-1)*PAGE,page*PAGE);
   $('#tb').innerHTML=slice.map((c,n)=>{
     const i=(page-1)*PAGE+n+1;
-    return '<tr id="'+c[0]+'"><td>'+i+'</td><td><span class="nm">'+esc(c[1])+'</span></td><td>'+esc(c[3])+'</td><td><span class="badge r-'+c[2]+'">'+c[2]+'</span></td><td>'+(c[5]?elBadge(c[5]):'—')+'</td><td>'+esc(c[4]||'—')+'</td><td class="num">'+(c[7]!=null?(+c[7]).toLocaleString():'—')+'</td><td class="num">'+(c[8]!=null?(+c[8]).toLocaleString():'—')+'</td><td><button class="detail-btn" data-cid="'+c[0]+'">詳情</button></td></tr>';
+    return '<tr id="'+c[0]+'"><td>'+i+'</td><td><span class="nm">'+esc(c[1])+'</span></td><td>'+esc(c[3])+'</td><td><span class="badge r-'+c[2]+'">'+c[2]+'</span></td><td>'+(c[5]?elBadge(c[5]):'—')+'</td><td>'+esc(c[4]||'裝備')+'</td><td class="num">'+(c[7]!=null?(+c[7]).toLocaleString():'—')+'</td><td class="num">'+(c[8]!=null?(+c[8]).toLocaleString():'—')+'</td><td><button class="detail-btn" data-cid="'+c[0]+'">詳情</button></td></tr>';
   }).join('')||'<tr><td colspan="9" style="text-align:center;padding:30px;color:#667085">沒有符合條件的卡牌</td></tr>';
   $('#tb').querySelectorAll('.detail-btn').forEach(b=>b.onclick=()=>openDetail(b.dataset.cid));
   let pg='<button '+(page<=1?'disabled':'')+' data-p="'+(page-1)+'">← 上一頁</button><span>第 '+page+' / '+total+' 頁</span><button '+(page>=total?'disabled':'')+' data-p="'+(page+1)+'">下一頁 →</button>';
