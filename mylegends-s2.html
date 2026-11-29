@@ -134,7 +134,7 @@ tbody tr:hover{background:var(--gold-light)}
 <h1>信長之野望 <span>NOBUNAGA</span></h1>
 <div class="en">SEASON 2 · SENGOKU</div>
 <div class="locked"><span class="dot"></span>第二季尚未開放 · 卡牌資料搶先看</div>
-<p>《萬象傳奇錄》第二季「信長之野望」以日本戰國時代為背景，收錄 2352 張人物卡，按勢力、地區、五行與出身分類。本頁為卡牌資料總表，供公開瀏覽與核對；所有卡牌資料完整展示，圖片待後續逐張對應。</p>
+<p>《萬象傳奇錄》第二季「信長之野望」以日本戰國時代為背景，收錄 2352 張人物卡，按勢力、地區、五行與出身分類。本頁為卡牌資料總表，供公開瀏覽與核對；所有卡牌資料完整展示，點詳情可查看大頭照片。</p>
 <div class="btn-row">
 <a href="#cards" class="btn btn-gold">瀏覽卡牌資料 ↓</a>
 <a href="https://seanown.org/mylegends.html" class="btn btn-line">第一季 · 三國志 →</a>
@@ -155,7 +155,7 @@ tbody tr:hover{background:var(--gold-light)}
 <div class="grid">
 <div class="card"><span class="tag">狀態</span><h3>尚未開放</h3><p>第二季開放時間由本方另行宣布。在此之前，所有卡牌維持鎖定，不納入任何收集機制。</p></div>
 <div class="card"><span class="tag">考據</span><h3>戰國人物</h3><p>卡片以日本戰國真實人物為主，涵蓋織田、德川、豐臣、伊達、島津等勢力，附所屬國、出身與登場年等資料。</p></div>
-<div class="card"><span class="tag">圖片</span><h3>待逐張對應</h3><p>大頭圖已備妥 2350 張，將於後續逐張對應至本站展示位。目前詳情頁圖片位留空標示「待對應」。</p></div>
+<div class="card"><span class="tag">圖片</span><h3>大頭照已對應</h3><p>已對應 2350 張大頭照片，點任一卡的「詳情」即可查看。2 張歷史分身卡沿用本尊照片。</p></div>
 </div>
 </section>
 
@@ -195,7 +195,7 @@ tbody tr:hover{background:var(--gold-light)}
 </table>
 </div>
 <div class="pager" id="pager"></div>
-<p class="note">本表為《萬象傳奇錄》第二季「信長之野望」卡牌資料總表，資料與第二季卡池同步（更新至 2026-11-29）。11 條人物簡介待外部來源補證，狀態標「待補」；2 張歷史懸空分身無圖；135 張「眾頭領」為占位卡，無所屬國、信仰與登場年。卡牌圖片將於後續逐張對應。</p>
+<p class="note">本表為《萬象傳奇錄》第二季「信長之野望」卡牌資料總表，資料與第二季卡池同步（更新至 2026-11-29）。11 條人物簡介待外部來源補證，狀態標「待補」；2 張歷史懸空分身沿用本尊照片；135 張「眾頭領」為占位卡，無所屬國、信仰與登場年。點詳情可查看大頭照片。</p>
 </section>
 </div>
 
@@ -273,9 +273,11 @@ function openDetail(cid){
   $('#m-name').textContent=c[1];$('#m-cid').textContent=c[0];
   const intro=c[14]?('<p>'+esc(c[14])+'</p>'):'<p class="m-intro-pending">簡介待補。</p>';
   const traits=c[18]?c[18].split(' ').filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join(''):'—';
+  const artFile=c[23]||(c[0]+'.webp');
+  const artHTML='<img src="img/s2/'+encodeURIComponent(artFile)+'" alt="'+esc(c[1])+'" style="width:100%;max-width:420px;margin:0 auto 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,38,118,.18)" loading="lazy">';
   $('#m-bd').innerHTML=
     '<div class="m-lock">第二季尚未開放 · 卡牌資料預覽</div>'+
-    '<div class="m-art">圖片待對應</div>'+
+    artHTML+
     '<div class="m-grid">'+
       '<div class="m-cell"><b>'+c[2]+'</b><span>稀有度</span></div>'+
       '<div class="m-cell"><b>'+esc(c[3]||'—')+'</b><span>勢力</span></div>'+
