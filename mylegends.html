@@ -812,6 +812,16 @@ function filtered(){
       return (x<y?-1:x>y?1:0)*sortDir||a[1].localeCompare(b[1],'zh-Hant');
     });
   }
+  // Sean 2026-11-29：點「裝備」自動依類別分組（武器→鎧甲→坐騎→寶物→書籍），類內稀有度高到低
+  if(f==='裝備'&&!sortKey){
+    rows=rows.slice().sort((a,b)=>{
+      const ka=KIND.indexOf(a[3]),kb=KIND.indexOf(b[3]);
+      if(ka!==kb)return ka-kb;
+      const ra=RARE.indexOf(a[2]),rb=RARE.indexOf(b[2]);
+      if(ra!==rb)return ra-rb;
+      return a[1].localeCompare(b[1],'zh-Hant');
+    });
+  }
   return rows;
 }
 function elBadge(v){return '<span class="el el-'+(EL.includes(v)?v:'無')+'">'+esc(v||'—')+'</span>'}
