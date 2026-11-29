@@ -211,9 +211,11 @@ tbody tr:hover{background:var(--gold-light)}
 const RARE=['EXR','UR','SSR','SR','R','UC','C'];
 const EL=['木','火','土','金','水','無所屬'];
 const $=s=>document.querySelector(s);
+// 顯示層標籤：源資料「未所屬」保留原值供篩選，僅在畫面呈現為「眾頭領（未所屬）」
+function dispVal(v){return v==='未所屬'?'眾頭領（未所屬）':v}
 let sortKey=null,sortDir=1,page=1,PAGE=50,cur=[];
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function fill(sel,arr){const e=$(sel);arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;e.appendChild(o)})}
+function fill(sel,arr){const e=$(sel);arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=dispVal(v);e.appendChild(o)})}
 const uniq=(idx)=>[...new Set(S2.map(r=>r[idx]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
 fill('#f-rare',RARE);fill('#f-fac',uniq(3));fill('#f-grp',uniq(4));fill('#f-el',EL);fill('#f-origin',uniq(6));
 let dimPick={};
@@ -222,12 +224,13 @@ function distBlock(){
   const html=groups.map(function(g){
     const lab=g[0],dim=g[1],keys=g[2],idx=g[3],counts={};
     S2.forEach(r=>{const v=r[idx]||'—';counts[v]=(counts[v]||0)+1});
-    const cell=k=>'<button type="button" class="dv'+(dimPick[dim]===k?' on':'')+'" data-dim="'+dim+'" data-val="'+esc(k)+'"><b>'+counts[k]+'</b>'+esc(k)+'</button>';
+    const cell=k=>'<button type="button" class="dv'+(dimPick[dim]===k?' on':'')+'" data-dim="'+dim+'" data-val="'+esc(k)+'"><b>'+counts[k]+'</b>'+esc(dispVal(k))+'</button>';
     const main=keys.filter(k=>counts[k]).map(cell).join('');
     const rest=Object.keys(counts).filter(k=>keys.indexOf(k)<0).sort((a,b)=>counts[b]-counts[a]).map(cell).join('');
     return '<div class="drow"><span class="dlab">'+lab+'</span>'+main+rest+'</div>';
   }).join('');
-  const d=$('#dist');d.innerHTML='<h4>卡池分布（共 '+S2.length+' 張）· 點標籤直接篩選，再點一次取消</h4>'+html;
+  const note='<p style="margin:6px 0 10px;padding:8px 12px;background:#f4f6fb;border-left:3px solid #1d4ed8;border-radius:4px;font-size:12px;line-height:1.6;color:#475467">註：勢力與地區標示「未所屬」者共 135 張，皆為「眾頭領」占位卡（如「出浦眾頭領」「朽木眾頭領」），源表即記為未所屬，非漏資料；本頁保留原始紀錄，未作平均分配。</p>';
+  const d=$('#dist');d.innerHTML='<h4>卡池分布（共 '+S2.length+' 張）· 點標籤直接篩選，再點一次取消</h4>'+note+html;
   d.querySelectorAll('button.dv').forEach(b=>b.onclick=()=>pickDim(b));
 }
 function pickDim(b){
@@ -261,7 +264,7 @@ function render(){
   const slice=rows.slice((page-1)*PAGE,page*PAGE);
   $('#tb').innerHTML=slice.map((c,n)=>{
     const i=(page-1)*PAGE+n+1;
-    return '<tr><td>'+i+'</td><td><span class="nm">'+esc(c[1])+'</span></td><td><span class="badge r-'+c[2]+'">'+c[2]+'</span></td><td>'+esc(c[3]||'—')+'</td><td>'+esc(c[4]||'—')+'</td><td>'+elBadge(c[5])+'</td><td>'+esc(c[6]||'—')+'</td><td class="num">'+c[7].toLocaleString()+'</td><td class="num">'+c[8].toLocaleString()+'</td><td><button class="detail-btn" data-i="'+c[0]+'">詳情</button></td></tr>';
+    return '<tr><td>'+i+'</td><td><span class="nm">'+esc(c[1])+'</span></td><td><span class="badge r-'+c[2]+'">'+c[2]+'</span></td><td>'+esc(dispVal(c[3]||'—'))+'</td><td>'+esc(dispVal(c[4]||'—'))+'</td><td>'+elBadge(c[5])+'</td><td>'+esc(c[6]||'—')+'</td><td class="num">'+c[7].toLocaleString()+'</td><td class="num">'+c[8].toLocaleString()+'</td><td><button class="detail-btn" data-i="'+c[0]+'">詳情</button></td></tr>';
   }).join('')||'<tr><td colspan="10" style="text-align:center;padding:30px;color:#667085">沒有符合條件的卡牌</td></tr>';
   $('#tb').querySelectorAll('.detail-btn').forEach(b=>b.onclick=()=>openDetail(b.dataset.i));
   let pg='<button '+(page<=1?'disabled':'')+' data-p="'+(page-1)+'">← 上一頁</button><span>第 '+page+' / '+total+' 頁</span><button '+(page>=total?'disabled':'')+' data-p="'+(page+1)+'">下一頁 →</button>';
@@ -280,8 +283,8 @@ function openDetail(cid){
     artHTML+
     '<div class="m-grid">'+
       '<div class="m-cell"><b>'+c[2]+'</b><span>稀有度</span></div>'+
-      '<div class="m-cell"><b>'+esc(c[3]||'—')+'</b><span>勢力</span></div>'+
-      '<div class="m-cell"><b>'+esc(c[4]||'—')+'</b><span>地區</span></div>'+
+      '<div class="m-cell"><b>'+esc(dispVal(c[3]||'—'))+'</b><span>勢力</span></div>'+
+      '<div class="m-cell"><b>'+esc(dispVal(c[4]||'—'))+'</b><span>地區</span></div>'+
       '<div class="m-cell"><b>'+elBadge(c[5])+'</b><span>五行</span></div>'+
       '<div class="m-cell"><b>'+c[7].toLocaleString()+'</b><span>ATK</span></div>'+
       '<div class="m-cell"><b>'+c[8].toLocaleString()+'</b><span>DEF</span></div>'+
