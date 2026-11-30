@@ -326,6 +326,7 @@ SLUGS = {
     '155': 'the-prosecutor-2024',
     '156': 'tech-no-borders-ai-split',
     '157': 'mahbubani-50-questions',
+    '158': 'seventeen-cheongsam',
 }
 
 
