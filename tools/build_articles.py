@@ -327,6 +327,7 @@ SLUGS = {
     '156': 'tech-no-borders-ai-split',
     '157': 'mahbubani-50-questions',
     '158': 'seventeen-cheongsam',
+    '159': 'he-on-the-opposite-ship',
 }
 
 
