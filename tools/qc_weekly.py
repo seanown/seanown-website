@@ -101,10 +101,13 @@ def main():
     results.append(check(f"小結則數與 cat-count 一致（{len(cats)} 類）", not bad, str(bad)))
     # AI 類：要嘛如實寫「本週無重大 AI 動態」，要嘛收錄真 AI 新聞（標題含明確 AI 詞）；
     # 舊規則要求必須出現「無重大 AI 動態」，會誤判「近五千公僕接受AI培訓」等真 AI 新聞。
-    ai_cards = re.findall(r'id="cat10".*?</div>\s*</div>\s*</div>', h, re.S)
-    ai_text = ai_cards[0] if ai_cards else ""
-    ai_ok = ("本週無重大 AI 動態" in ai_text) or any(
-        k in ai_text for k in ("人工智能", "AI培訓", "AI使用", "生成式AI", "大模型", "AI安全")
+    # 2026-12-14：原正則 `id="cat10".*?</div>\s*</div>\s*</div>` 在第一則 news-item 結尾
+    # （三個連續 </div>）就截斷，只讀到首則；改為取整個 cat10 區塊（至 category-summary 前）。
+    _ai_split = h.split('id="cat10"', 1)
+    ai_block = _ai_split[1].split('class="category-summary"', 1)[0] if len(_ai_split) > 1 else ""
+    ai_ok = ("本週無重大 AI 動態" in ai_block) or any(
+        k in ai_block for k in ("人工智能", "AI培訓", "AI使用", "生成式AI", "大模型", "AI安全",
+                                "具身智能", "AI認證", "AI智算", "AI智能體", "AI教室", "AI治理", "AI應用")
     )
     results.append(check("AI 類如實呈現", ai_ok))
 
